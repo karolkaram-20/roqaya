@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Roqaya Mohamed Emam — Cybersecurity</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --card: #161616;
+    --border: #222222;
+    --accent: #00e5a0;
+    --accent-dim: #00c988;
+    --accent-muted: rgba(0,229,160,0.08);
+    --text: #f0f0f0;
+    --muted: #888888;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 0.08em; text-decoration: none;
+    color: var(--muted); transition: color 0.2s;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 380px;
+    gap: 80px; align-items: center;
+    max-width: 1100px; width: 100%; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px; letter-spacing: 0.2em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-name {
+    font-size: clamp(44px, 7vw, 80px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hero-name .last { color: var(--accent); }
+  .hero-title {
+    margin-top: 18px;
+    font-size: 16px; color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+  }
+  .hero-stats {
+    display: flex; gap: 24px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .stat-pill .num {
+    font-family: var(--mono);
+    font-size: 20px; font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-pill .lbl { font-size: 13px; color: var(--muted); }
+  .hero-cta { display: flex; gap: 14px; margin-top: 36px; }
+  .btn {
+    padding: 12px 26px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent); color: #000;
+    border: none;
+  }
+  .btn-primary:hover { background: var(--accent-dim); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hex avatar */
+  .hero-visual { display: flex; justify-content: center; align-items: center; }
+  .hex-wrap {
+    position: relative; width: 280px; height: 310px;
+  }
+  .hex-bg {
+    position: absolute; inset: 0;
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    background: linear-gradient(135deg, #1a2a22 0%, #0a1a12 100%);
+  }
+  .hex-border {
+    position: absolute; inset: -2px;
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    background: var(--accent);
+    z-index: -1;
+  }
+  .hex-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px; color: var(--accent);
+    text-align: center;
+    flex-direction: column; gap: 6px;
+  }
+  .hex-initials {
+    font-size: 52px; font-weight: 700; letter-spacing: -2px;
+    color: var(--accent); line-height: 1;
+  }
+  .hex-sub { font-size: 10px; letter-spacing: 0.2em; color: var(--muted); }
+
+  /* Floating particles */
+  .particle {
+    position: absolute; opacity: 0.15;
+    width: 60px; height: 60px;
+    background: var(--accent);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    animation: float 8s ease-in-out infinite;
+  }
+  .particle:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; width: 40px; height: 40px; }
+  .particle:nth-child(2) { top: 60%; left: 2%; animation-delay: 2s; width: 25px; height: 25px; opacity: 0.08; }
+  .particle:nth-child(3) { top: 25%; right: 8%; animation-delay: 4s; width: 50px; height: 50px; opacity: 0.06; }
+  .particle:nth-child(4) { bottom: 20%; right: 5%; animation-delay: 1s; width: 30px; height: 30px; }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(45deg); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 60px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 56px;
+  }
+  .section-title span { color: var(--accent); }
+  .divider {
+    width: 40px; height: 2px; background: var(--accent);
+    margin: 16px 0 56px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: start;
+  }
+  .about-text { font-size: 16px; color: #bbb; line-height: 1.8; }
+  .about-text p + p { margin-top: 16px; }
+  .about-highlight {
+    border-left: 2px solid var(--accent);
+    padding-left: 18px;
+    color: var(--text);
+    font-style: italic;
+    margin-top: 24px;
+  }
+  .about-details { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+  .detail-row {
+    display: flex; gap: 14px; align-items: center;
+    font-size: 14px; color: var(--muted);
+  }
+  .detail-row .icon { color: var(--accent); font-size: 16px; }
+  .detail-row strong { color: var(--text); }
+
+  /* ── CAPABILITIES ── */
+  #capabilities { background: var(--bg); }
+  .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cap-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cap-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+  .cap-icon {
+    font-size: 24px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px;
+    background: var(--accent-muted);
+    border-radius: 8px;
+    color: var(--accent);
+  }
+  .cap-title { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+  .cap-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .cap-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag {
+    font-family: var(--mono); font-size: 10px;
+    background: var(--accent-muted); color: var(--accent);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 4px; padding: 3px 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--surface); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 32px; padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--muted); padding-top: 4px;
+    letter-spacing: 0.05em;
+  }
+  .exp-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-top: 8px; flex-shrink: 0;
+  }
+  .exp-right {}
+  .exp-company { font-weight: 700; font-size: 16px; }
+  .exp-role {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent); letter-spacing: 0.05em; margin-top: 4px;
+  }
+  .exp-bullets { margin-top: 12px; list-style: none; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--muted); padding: 4px 0;
+    padding-left: 16px; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--accent); font-weight: 700;
+  }
+  .exp-badge {
+    display: inline-block; margin-top: 10px;
+    font-family: var(--mono); font-size: 10px;
+    background: var(--accent-muted); color: var(--accent);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 4px; padding: 3px 8px;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--bg); }
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 28px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--accent-muted); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 20px;
+  }
+  .cert-body {}
+  .cert-name { font-weight: 600; font-size: 15px; }
+  .cert-issuer { font-size: 13px; color: var(--accent); margin-top: 3px; font-family: var(--mono); }
+  .cert-desc { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+  /* ── CONNECT ── */
+  #connect { background: var(--surface); }
+  .connect-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: start;
+  }
+  .connect-left {}
+  .connect-info { display: flex; flex-direction: column; gap: 18px; margin-top: 8px; }
+  .info-card {
+    display: flex; gap: 16px; align-items: center;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 20px;
+  }
+  .info-icon {
+    width: 36px; height: 36px; border-radius: 6px;
+    background: var(--accent-muted);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 16px; flex-shrink: 0;
+  }
+  .info-label { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .info-value { font-size: 14px; color: var(--text); margin-top: 2px; }
+  .connect-social { display: flex; gap: 12px; margin-top: 24px; }
+  .social-btn {
+    width: 42px; height: 42px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 18px; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .connect-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .form-group input, .form-group textarea {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px 14px;
+    color: var(--text); font-family: var(--sans); font-size: 14px;
+    outline: none; transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #444; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 30px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer .logo { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.15em; }
+  footer .logo span { color: var(--accent); }
+  footer .edu {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 18px;
+    font-size: 13px;
+  }
+  footer .edu .grad { font-size: 20px; }
+  footer .edu .edu-name { font-weight: 600; font-size: 13px; }
+  footer .edu .edu-deg { font-size: 12px; color: var(--muted); }
+  footer .copy { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 70px 24px; }
+    #home { padding: 100px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { order: -1; }
+    .about-grid, .connect-grid { grid-template-columns: 1fr; }
+    .cap-grid { grid-template-columns: 1fr 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 24px; }
+    .exp-item { grid-template-columns: 100px 1fr; gap: 16px; }
+  }
+  @media (max-width: 600px) {
+    .cap-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 12px; }
+    .nav-links { display: none; }
+  }
+
+  /* Terminal cursor blink */
+  .cursor {
+    display: inline-block; width: 3px; height: 1em;
+    background: var(--accent); margin-left: 4px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ROQAYA<span>.</span>SEC</div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+  <div class="nav-dot"></div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow">// Cybersecurity &amp; Computer Science</div>
+      <h1 class="hero-name">
+        ROQAYA<br><span class="last">EMAM</span>
+      </h1>
+      <p class="hero-title">Computer Science Student · Egyptian Chinese University<span class="cursor"></span></p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="num">7+</span>
+          <span class="lbl">Internships<br>Completed</span>
+        </div>
+        <div class="stat-pill">
+          <span class="num">90h</span>
+          <span class="lbl">Cybersecurity<br>Training</span>
+        </div>
+        <div class="stat-pill">
+          <span class="num">2</span>
+          <span class="lbl">Security<br>Certifications</span>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="#connect" class="btn btn-primary">Get in Touch</a>
+        <a href="#capabilities" class="btn btn-outline">View Capabilities</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hex-wrap">
+        <div class="hex-border"></div>
+        <div class="hex-bg"></div>
+        <div class="hex-inner">
+          <div class="hex-initials">R.E</div>
+          <div class="hex-sub">CYBERSEC · CAIRO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner reveal">
+    <div class="section-label">// 01 — About</div>
+    <h2 class="section-title">Defending the Digital<br><span>Perimeter</span></h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>I'm a cybersecurity-focused Computer Science student at the Egyptian Chinese University, passionate about protecting systems and understanding how attackers think so defenders can think better.</p>
+          <p>With hands-on exposure across Egypt's major petroleum and industrial companies — including ENPPI, Khalda Petroleum, Petrojet, and Misr Petroleum — I've built a strong foundation in real-world IT operations alongside my academic studies in ethical hacking, cryptography, and network security.</p>
+          <blockquote class="about-highlight">
+            "Seeking opportunities to apply theoretical knowledge to real-world security challenges and make systems safer."
+          </blockquote>
+        </div>
+      </div>
+      <div>
+        <div class="about-details">
+          <div class="detail-row"><span class="icon">📍</span> <span><strong>Location:</strong> Cairo, Egypt</span></div>
+          <div class="detail-row"><span class="icon">🎓</span> <span><strong>University:</strong> Egyptian Chinese University (ECU)</span></div>
+          <div class="detail-row"><span class="icon">📅</span> <span><strong>Expected Graduation:</strong> 2027</span></div>
+          <div class="detail-row"><span class="icon">📧</span> <span><strong>Email:</strong> roqayamohamedemamm@gmail.com</span></div>
+          <div class="detail-row"><span class="icon">📱</span> <span><strong>Phone:</strong> +2001061401987</span></div>
+          <div class="detail-row"><span class="icon">🔐</span> <span><strong>Track:</strong> Cybersecurity</span></div>
+          <div class="detail-row"><span class="icon">⭐</span> <span><strong>Evaluations:</strong> Excellent (multiple programs)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="section-inner reveal">
+    <div class="section-label">// 02 — Capabilities</div>
+    <h2 class="section-title">Technical <span>Arsenal</span></h2>
+    <div class="cap-grid">
+
+      <div class="cap-card">
+        <div class="cap-icon">🛡️</div>
+        <div class="cap-title">Ethical Hacking</div>
+        <div class="cap-desc">Understanding offensive techniques to build stronger defenses — from reconnaissance to exploitation and beyond.</div>
+        <div class="cap-tags">
+          <span class="tag">Recon</span>
+          <span class="tag">Enumeration</span>
+          <span class="tag">Exploitation</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <div class="cap-icon">🌐</div>
+        <div class="cap-title">Web Application Security</div>
+        <div class="cap-desc">Identifying and exploiting common web vulnerabilities using industry-standard tools and methodologies.</div>
+        <div class="cap-tags">
+          <span class="tag">XSS</span>
+          <span class="tag">SQL Injection</span>
+          <span class="tag">Burp Suite</span>
+          <span class="tag">HTTP</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <div class="cap-icon">🔒</div>
+        <div class="cap-title">Cryptography</div>
+        <div class="cap-desc">Core knowledge of encryption algorithms, key management, and secure communication protocols.</div>
+        <div class="cap-tags">
+          <span class="tag">Encryption</span>
+          <span class="tag">PKI</span>
+          <span class="tag">Hash Functions</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <div class="cap-icon">📡</div>
+        <div class="cap-title">Network Security</div>
+        <div class="cap-desc">Understanding network architectures, protocols, and how to secure them against modern threats.</div>
+        <div class="cap-tags">
+          <span class="tag">Cisco</span>
+          <span class="tag">Threat Awareness</span>
+          <span class="tag">Protocols</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <div class="cap-icon">💻</div>
+        <div class="cap-title">Programming & Dev</div>
+        <div class="cap-desc">Writing code for automation, tooling, and web development to support security workflows.</div>
+        <div class="cap-tags">
+          <span class="tag">Python</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <div class="cap-icon">🗄️</div>
+        <div class="cap-title">Computer Science Core</div>
+        <div class="cap-desc">Solid CS foundations that underpin security analysis and system design decisions.</div>
+        <div class="cap-tags">
+          <span class="tag">Data Structures</span>
+          <span class="tag">Databases</span>
+          <span class="tag">Networks</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner reveal">
+    <div class="section-label">// 03 — Experience</div>
+    <h2 class="section-title">Field <span>Exposure</span></h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-date">Jun – Sep<br>2025</div>
+        <div class="exp-right">
+          <div class="exp-company">NTI — National Telecommunication Institute</div>
+          <div class="exp-role">Cisco Cybersecurity Internship</div>
+          <ul class="exp-bullets">
+            <li>Completed 90 hours of intensive cybersecurity training</li>
+            <li>Studied cybersecurity principles, network security, and threat awareness</li>
+            <li>Worked with Cisco technologies and security frameworks</li>
+          </ul>
+          <span class="exp-badge">90 Hours · Cisco</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Aug 2025</div>
+        <div class="exp-right">
+          <div class="exp-company">Misr Petroleum Company</div>
+          <div class="exp-role">IT Summer Training</div>
+          <ul class="exp-bullets">
+            <li>Completed training within the enterprise IT Department</li>
+            <li>Gained exposure to large-scale petroleum industry IT operations</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Aug 2025</div>
+        <div class="exp-right">
+          <div class="exp-company">ENPPI — Engineering for the Petroleum and Process Industries</div>
+          <div class="exp-role">IT Summer Internship</div>
+          <ul class="exp-bullets">
+            <li>Successfully completed the ENPPI Summer Internship Program</li>
+            <li>Gained exposure to professional and industrial work environments</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Sep 2025</div>
+        <div class="exp-right">
+          <div class="exp-company">Khalda Petroleum Company</div>
+          <div class="exp-role">IT Summer Training</div>
+          <ul class="exp-bullets">
+            <li>Successfully completed the training program</li>
+          </ul>
+          <span class="exp-badge">⭐ Excellent Evaluation</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Aug – Sep<br>2024</div>
+        <div class="exp-right">
+          <div class="exp-company">Petrojet Company</div>
+          <div class="exp-role">IT Summer Training</div>
+          <ul class="exp-bullets">
+            <li>Successfully completed the training program</li>
+          </ul>
+          <span class="exp-badge">⭐ Excellent Evaluation</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jul 2024</div>
+        <div class="exp-right">
+          <div class="exp-company">ENPPI — Engineering for the Petroleum and Process Industries</div>
+          <div class="exp-role">IT Summer Internship</div>
+          <ul class="exp-bullets">
+            <li>Successfully completed the Summer Internship Program</li>
+            <li>Developed understanding of professional workplace operations</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Sep 2024</div>
+        <div class="exp-right">
+          <div class="exp-company">Khalda Petroleum Company</div>
+          <div class="exp-role">IT Summer Training</div>
+          <ul class="exp-bullets">
+            <li>Successfully completed the training program</li>
+          </ul>
+          <span class="exp-badge">⭐ Excellent Evaluation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner reveal">
+    <div class="section-label">// 04 — Certifications</div>
+    <h2 class="section-title">Credentials &amp; <span>Training</span></h2>
+    <div class="cert-grid">
+
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-body">
+          <div class="cert-name">Cybersecurity Level 1</div>
+          <div class="cert-issuer">U-Code · Dec 2024</div>
+          <div class="cert-desc">Completed foundational cybersecurity training covering core security concepts, principles, and threat landscapes.</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🔍</div>
+        <div class="cert-body">
+          <div class="cert-name">Web Application Security — Level 2</div>
+          <div class="cert-issuer">U-Code · Mar 2025</div>
+          <div class="cert-desc">Specialized training in web security: Reconnaissance, Enumeration, Burp Suite, XSS, and SQL Injection techniques.</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-body">
+          <div class="cert-name">Cisco Cybersecurity Training</div>
+          <div class="cert-issuer">NTI — National Telecommunication Institute · 2025</div>
+          <div class="cert-desc">90-hour program covering network security principles and Cisco-aligned security frameworks.</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div class="cert-body">
+          <div class="cert-name">B.Sc. Computer Science (Cybersecurity)</div>
+          <div class="cert-issuer">Egyptian Chinese University · 2023 – 2027</div>
+          <div class="cert-desc">Undergraduate degree with focus on ethical hacking, cryptography, network security, and software development.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect">
+  <div class="section-inner reveal">
+    <div class="section-label">// 05 — Connect</div>
+    <h2 class="section-title">Start a <span>Conversation</span></h2>
+    <div class="connect-grid">
+      <div class="connect-left">
+        <div class="connect-info">
+          <div class="info-card">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-value">+20 106 140 1987</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">✉️</div>
+            <div>
+              <div class="info-label">Email</div>
+              <div class="info-value">roqayamohamedemamm@gmail.com</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-value">Cairo, Egypt</div>
+            </div>
+          </div>
+        </div>
+        <div class="connect-social">
+          <a href="#" class="social-btn" title="LinkedIn">in</a>
+          <a href="mailto:roqayamohamedemamm@gmail.com" class="social-btn" title="Email">✉</a>
+        </div>
+      </div>
+      <div class="connect-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Internship / Collaboration / Other" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Tell me about the opportunity, project, or question…"></textarea>
+        </div>
+        <a href="#" class="btn btn-primary" style="align-self:flex-start; display:inline-block;">Send Message ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">ROQAYA<span>.</span>SEC</div>
+  <div class="edu">
+    <span class="grad">🎓</span>
+    <div>
+      <div class="edu-name">Egyptian Chinese University</div>
+      <div class="edu-deg">B.Sc. Computer Science (Cybersecurity) · Expected 2027</div>
+    </div>
+  </div>
+  <div class="copy">© 2025 ROQAYA EMAM — Cybersecurity</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    links.forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
